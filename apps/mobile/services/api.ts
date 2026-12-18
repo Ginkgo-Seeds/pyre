@@ -1,7 +1,6 @@
-// URL do backend — troque pela URL pública quando fizer deploy
 export const API_URL = __DEV__
-  ? 'http://192.168.0.112:3000'  // ← troque pelo IP local da sua máquina
-  : 'https://seu-backend.railway.app'
+  ? (process.env.EXPO_PUBLIC_DEV_API_URL || 'http://localhost:3000')
+  : 'https://pyre-api.ginkgoaisystems.com'
 
 // ID de usuário temporário para testes (antes de implementar auth completo)
 export const TEMP_USER_ID = 'a474e8c8-a5ab-4595-9ce2-f449dfb02d07'

@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity,
 import { useState, useRef } from 'react'
 import axios from 'axios'
 
-const API = 'http://192.168.0.112:3000'
+import { API_URL as API } from '../../services/api'
 const TEMP_USER_ID = 'test-user-gabriel-001'
 
 type Message = { role: 'user' | 'assistant'; content: string; id: string }
