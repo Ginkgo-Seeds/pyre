@@ -15,3 +15,12 @@ por VPN. Mantenha a porta no loopback. O app ainda usa IDs temporários.
 Não abra a API na internet. Para testes em celular físico, configure
 EXPO_PUBLIC_DEV_API_URL no Expo. Nunca inclua chaves de serviço no app.
 Para parar apenas o Pyre, execute `docker compose down` neste diretório.
+
+## Produto público
+
+`https://pyre.ginkgoaisystems.com` é o endereço da futura interface web
+do produto. O repositório contém o aplicativo móvel e a API. Só vincule
+o host público a uma interface web pronta, em deploy independente.
+Não aponte o host público para o Compose nem para `pyre-api`.
+O gateway `api.ginkgoaisystems.com` exige autenticação e autorização
+antes de encaminhar qualquer operação ao Pyre.
