@@ -12,7 +12,7 @@ import creativeRoutes from './modules/creative/creative.routes'
 
 const app = Fastify({ logger: true })
 
-app.register(cors, { origin: true })
+app.register(cors, { origin: process.env.NODE_ENV !== "production" })
 
 app.get('/health', async () => ({
   status: 'ok',

@@ -1,0 +1,19 @@
+name: pyre
+services:
+  api:
+    build: ./backend
+    environment:
+      PORT: "3000"
+      SUPABASE_URL: ${SUPABASE_URL:?URL do projeto Pyre}
+      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY:?Chave exclusiva do Pyre}
+      CREATIVE_DB_URL: ${CREATIVE_DB_URL:?Banco exclusivo do Pyre}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "127.0.0.1:3101:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
